@@ -1,0 +1,12 @@
+{
+  "name": "naira-format",
+  "version": "0.1.0",
+  "description": "Format, parse and spell out naira amounts without rounding errors",
+  "type": "module",
+  "exports": "./index.js",
+  "files": ["index.js"],
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Martins Oyedele",
+  "repository": "github:oyedelemartins480-lab/naira-format"
+}
