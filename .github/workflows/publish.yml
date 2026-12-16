@@ -1,0 +1,29 @@
+# Publishes to GitHub Packages when a version tag such as v0.1.0 is pushed.
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+      - run: node --test
+      - name: Check that the tag matches package.json
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      # GitHub Packages only accepts names that start with the owner.
+      - run: npm pkg set "name=@$GITHUB_REPOSITORY"
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
